@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
 <title>Joshua Camba</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Joshua Camba: licensed fisheries professional, startup founder and youth entrepreneurship advocate from Bataan, Philippines.">
@@ -15,7 +16,9 @@
   --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light dark;
 }
+:root[data-theme="light"]{color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0A1B21; --surface:#10262E; --ink:#E6F0EE; --muted:#93AEB3; --line:#1F3C45;
   --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; color-scheme:dark }}
@@ -47,7 +50,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 nav.top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
 nav.top ul a{text-decoration:none;font-size:.92rem;color:var(--muted);font-weight:500}
 nav.top ul a:hover{color:var(--ink)}
-@media (max-width:760px){nav.top ul{display:none}}
+@media (max-width:47.5em){nav.top ul{display:none}}
 .pill-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:.9rem;border:0;cursor:pointer;font-family:var(--body)}
 .pill-btn:hover{background:var(--accent);color:#fff}
 .pill-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -56,55 +59,55 @@ nav.top ul a:hover{color:var(--ink)}
 /* hero */
 .hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px)}
 .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:53.75em){.hero-grid{grid-template-columns:1fr}}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sea)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1{font-size:clamp(3rem,1.6rem + 6vw,6.4rem);font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.lede{font-size:clamp(1.1rem,2vw,1.3rem);max-width:34ch;color:var(--muted)}
+.lede{font-size:clamp(1.1rem,1rem + .5vw,1.3rem);max-width:34ch;color:var(--muted)}
 .lede strong{color:var(--ink);font-weight:600}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .tide{position:relative;border-radius:22px;overflow:hidden;background:var(--sea-soft);aspect-ratio:4/5;max-width:100%;border:1px solid var(--line)}
-@media (max-width:860px){.tide{aspect-ratio:auto;height:clamp(240px,62vw,380px)}}
-@media (max-width:480px){.tide .big{font-size:1.25rem}.tide .tag.b{flex-direction:column;align-items:flex-start;gap:4px}.tide .tag.b .mono{align-self:flex-start!important}}
+@media (max-width:53.75em){.tide{aspect-ratio:auto;height:clamp(240px,62vw,380px)}}
+@media (max-width:30em){.tide .big{font-size:1.25rem}.tide .tag.b{flex-direction:column;align-items:flex-start;gap:4px}.tide .tag.b .mono{align-self:flex-start!important}}
 .tide canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tide .tag{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;color:var(--sea)}
 .tide .tag.t{top:16px}.tide .tag.b{left:0;right:0;bottom:0;padding:48px 18px 16px;color:var(--ink);background:linear-gradient(to bottom,transparent,var(--sea-soft) 55%)}
-.tide .big{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.1;letter-spacing:-.02em;max-width:12ch}
+.tide .big{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);line-height:1.1;letter-spacing:-.02em;max-width:12ch}
 
-@media (max-width:480px){.who .eyebrow::before{display:none}}
+@media (max-width:30em){.who .eyebrow::before{display:none}}
 
 /* facts strip */
 .facts{border-block:1px solid var(--line);background:var(--surface)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .fact{padding:22px 20px;border-left:1px solid var(--line)}
 .fact:first-child{border-left:0;padding-left:0}
-.fact b{display:block;font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.fact b{display:block;font-family:var(--display);font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .fact b sup{font-size:.5em;color:var(--accent);margin-left:2px}
 .fact span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.35}
-@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:47.5em){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* sections */
 section.block{padding-block:clamp(56px,8vw,96px)}
 .sec{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,56px)}
-@media (max-width:860px){.sec{grid-template-columns:1fr}}
+@media (max-width:53.75em){.sec{grid-template-columns:1fr}}
 .sec-label{color:var(--muted)}
 .sec-label .mono{color:var(--sea);display:block;margin-bottom:10px}
-.sec-label h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.025em}
+.sec-label h2{font-size:clamp(1.8rem,1.4rem + 1.2vw,2.4rem);font-weight:700;letter-spacing:-.025em}
 .sec-body{min-width:0}
-.about-text{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.5;max-width:40ch;font-weight:500}
+.about-text{font-size:clamp(1.15rem,1rem + .7vw,1.45rem);line-height:1.5;max-width:40ch;font-weight:500}
 .about-text .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
 .about-sub{margin-top:20px;max-width:60ch;color:var(--muted)}
 
 /* research */
 .thesis{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:24px}
-.thesis h3{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.thesis h3{font-size:clamp(1.4rem,1rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .thesis h3 i{font-style:italic;color:var(--sea)}
 .thesis .badges{display:flex;flex-wrap:wrap;gap:8px}
 .thesis .badges span{padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:600;background:var(--accent-soft);color:var(--ink)}
 .thesis .badges span.alt{background:var(--sea-soft)}
 .thesis-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px dashed var(--line);padding-top:22px}
-@media (max-width:760px){.thesis-cols{grid-template-columns:1fr}}
+@media (max-width:47.5em){.thesis-cols{grid-template-columns:1fr}}
 .thesis-cols div{display:flex;flex-direction:column;gap:6px;min-width:0}
 .thesis-cols .mono{color:var(--sea)}
 .thesis-cols p{color:var(--muted);font-size:.96rem}
@@ -112,7 +115,7 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 
 /* themes */
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:860px){.themes{grid-template-columns:1fr}}
+@media (max-width:53.75em){.themes{grid-template-columns:1fr}}
 .theme{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .theme .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--sea-soft);color:var(--sea)}
 .theme h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
@@ -124,14 +127,14 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 .roles{display:flex;flex-direction:column}
 .role{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
 .role:last-child{border-bottom:1px solid var(--line)}
-.role h3{font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:700;letter-spacing:-.02em}
+.role h3{font-size:clamp(1.35rem,1.1rem + .8vw,1.7rem);font-weight:700;letter-spacing:-.02em}
 .role .where{color:var(--muted)}
 .role .chip{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sea);white-space:nowrap}
-@media (max-width:560px){.role{grid-template-columns:1fr}.role .chip{justify-self:start}}
+@media (max-width:35em){.role{grid-template-columns:1fr}.role .chip{justify-self:start}}
 
 /* speaking */
 .talks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:700px){.talks{grid-template-columns:1fr}}
+@media (max-width:43.75em){.talks{grid-template-columns:1fr}}
 .talk{padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .talk q{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;quotes:"“" "”"}
 .talk .host{color:var(--sea)}
@@ -161,7 +164,7 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 
 /* credentials */
 .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
-@media (max-width:700px){.cred-grid{grid-template-columns:1fr}}
+@media (max-width:43.75em){.cred-grid{grid-template-columns:1fr}}
 .cred h3{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);font-weight:500;margin-bottom:12px}
 .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
 .timeline li{position:relative;padding:0 0 20px 20px}
@@ -180,12 +183,12 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 /* contact */
 .contact{background:var(--ink);color:var(--bg);margin-top:24px}
 .contact .wrap{padding-block:clamp(56px,8vw,88px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
-@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-.contact h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.035em}
+@media (max-width:47.5em){.contact .wrap{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(2.2rem,1.4rem + 3vw,4rem);font-weight:800;letter-spacing:-.035em}
 .contact h2 em{font-style:normal;color:var(--accent)}
 .contact p{opacity:.8;margin-top:14px;max-width:44ch}
 .mailbox{display:flex;flex-direction:column;gap:12px}
-.mailbox .addr{font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.1rem);user-select:all;word-break:break-all;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.mailbox .addr{font-family:var(--mono);font-size:clamp(.95rem,.85rem + .4vw,1.1rem);user-select:all;overflow-wrap:anywhere;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 .mailbox .row{display:flex;gap:10px;flex-wrap:wrap}
 .contact .pill-btn{background:var(--accent);color:#fff}
 .contact .pill-btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
@@ -202,7 +205,7 @@ footer.foot .wrap{padding-block:20px;display:flex;justify-content:space-between;
 
 /* ---------- engagement layer ---------- */
 section[id],header[id]{scroll-margin-top:84px}
-@media (max-width:960px){section[id],header[id]{scroll-margin-top:124px}}
+@media (max-width:60em){section[id],header[id]{scroll-margin-top:124px}}
 nav.top{position:sticky}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
 .progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sea),var(--accent));transform-origin:0 50%;transform:scaleX(0)}
@@ -210,9 +213,9 @@ nav.top ul a{position:relative;transition:color .2s}
 nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
 nav.top ul a.active{color:var(--ink)}
 nav.top ul a.active::after{transform:scaleX(1)}
-@media (max-width:960px){nav.top ul{display:none}}
+@media (max-width:60em){nav.top ul{display:none}}
 .chipnav{display:none}
-@media (max-width:960px){
+@media (max-width:60em){
   .chipnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 var(--gutter-r) 10px var(--gutter-l);-webkit-overflow-scrolling:touch}
   .chipnav::-webkit-scrollbar{display:none}
   .chipnav a{flex:none;text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface);transition:background .2s,color .2s,border-color .2s}
@@ -220,8 +223,13 @@ nav.top ul a.active::after{transform:scaleX(1)}
 }
 
 /* ticker */
-.ticker{overflow:hidden;background:var(--sea);color:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}
-.ticker-track{display:flex;width:max-content;gap:0;animation:tick 38s linear infinite}
+.ticker{position:relative;overflow:hidden;background:var(--sea);color:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}
+.ticker-track{display:flex;width:max-content;gap:0}
+@media (prefers-reduced-motion: no-preference){.ticker-track{animation:tick 38s linear infinite}}
+.paused .ticker-track{animation-play-state:paused}
+.motion-toggle{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:50%;translate:0 -50%;z-index:2;display:inline-flex;align-items:center;gap:6px;font:600 .8rem/1 var(--body);color:var(--ink);background:var(--bg);border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.motion-toggle svg{width:12px;height:12px}
+@media (prefers-reduced-motion: reduce){.motion-toggle{display:none}}
 .ticker span{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);letter-spacing:-.01em;white-space:nowrap;padding-right:28px;display:inline-flex;align-items:center;gap:28px}
 .ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -238,7 +246,7 @@ nav.top ul a.active::after{transform:scaleX(1)}
 .step.lit .dot{border-color:var(--sea);background:var(--sea-soft);transform:scale(1.1)}
 .step.now .dot{border-color:var(--accent);background:var(--accent)}
 .step .when{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea)}
-.step h3{font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.step h3{font-size:clamp(1.25rem,1rem + .8vw,1.6rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
 .step p{color:var(--muted);max-width:58ch}
 .step p i{font-style:italic}
 
@@ -259,7 +267,22 @@ nav.top ul a.active::after{transform:scaleX(1)}
 /* reveal on scroll (only when JS is running; content is visible without it) */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}.ticker-track{animation:none}}
+@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+/* native scroll-driven reveal + progress bar where supported (JS fallback otherwise) */
+@keyframes reveal-in{from{opacity:0;translate:0 26px}}
+@keyframes grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: no-preference){
+  @supports ((animation-timeline: view()) and (animation-range: entry)){
+    .sda .reveal{animation:reveal-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@supports (animation-timeline: scroll()){
+  .progress span{animation:grow-x linear both;animation-timeline:scroll(root)}
+}
+/* Windows high-contrast: keep card and button edges visible */
+@media (forced-colors: active){
+  .theme,.talk,.thesis,.pill-btn,.mailbox .addr,.motion-toggle{border:1px solid CanvasText}
+}
 
 /* back to top */
 .totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
@@ -271,7 +294,10 @@ nav.top ul a.active::after{transform:scaleX(1)}
 <meta property="og:type" content="website">
 <meta property="og:title" content="Joshua Camba">
 <meta property="og:description" content="Licensed fisheries professional and founder of FISHAO from Bataan, Philippines.">
-<meta property="og:image" content="startup-day-panel.jpg">
+<meta property="og:url" content="https://joshuacamba-git.github.io/joshua-camba-website/">
+<meta property="og:image" content="https://joshuacamba-git.github.io/joshua-camba-website/startup-day-panel.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="800">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2A33'/%3E%3Cpath d='M10 38c6-7 12-7 18 0s12 7 18 0 8-6 8-6' stroke='%234FC1B4' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='22' r='6' fill='%23D2532A'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
@@ -326,7 +352,7 @@ nav.top ul a.active::after{transform:scaleX(1)}
   </div>
 </div>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span></div></div>
+<div class="ticker"><button type="button" class="motion-toggle" id="motionToggle"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><span>Pause motion</span></button><div class="ticker-track" aria-hidden="true"><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span></div></div>
 
 <main>
 <section class="block" id="about">
@@ -415,7 +441,7 @@ nav.top ul a.active::after{transform:scaleX(1)}
     <div class="sec-label"><span class="mono">Professional engagements</span><h2>Speaking</h2></div>
     <div class="sec-body talks">
       <figure class="photo" style="grid-column:1/-1;margin:0">
-        <img src="startup-day-panel.jpg" style="aspect-ratio:15/8" width="1500" height="800" alt="Joshua Camba speaking into a microphone on the founders panel at Bataan Startup Day 2025, with his name shown on the screen behind">
+        <img src="startup-day-panel.jpg" style="aspect-ratio:15/8" width="1500" height="800" loading="lazy" alt="Joshua Camba speaking into a microphone on the founders panel at Bataan Startup Day 2025, with his name shown on the screen behind">
         <figcaption><span><b>Bataan Startup Day 2025</b> · Founders panel, speaking at right</span><span class="mono">Photo: Olongapo Times</span></figcaption>
       </figure>
       <div class="talk"><span class="mono host">Bataan Startup Day 2025</span><q>My Journey as a Startup Founder</q><p>Shared the story of building FISHAO on the founders panel to inspire aspiring entrepreneurs.</p></div>
@@ -433,7 +459,7 @@ nav.top ul a.active::after{transform:scaleX(1)}
     <div class="sec-label"><span class="mono">Achievements</span><h2>Recognition</h2></div>
     <div class="sec-body">
       <figure class="photo">
-        <img src="bataan-startup-day.jpg" width="1600" height="1066" alt="Founders, organizers and partners on stage at Bataan Startup Day, holding plaques and raising one finger">
+        <img src="bataan-startup-day.jpg" width="1600" height="1066" loading="lazy" alt="Founders, organizers and partners on stage at Bataan Startup Day, holding plaques and raising one finger">
         <figcaption><span><b>Bataan Startup Day 2025</b> · Bataan Pitching Competition</span><span class="mono">Champion</span></figcaption>
       </figure>
       <ul class="awards">
@@ -531,9 +557,14 @@ function readColors(){sea=col('--sea');acc=col('--accent')}readColors();
     }
     ctx.globalAlpha=1;
   }
-  var visible=true,running=false;
-  function loop(t){if(!visible||reduce){running=false;return}draw(t);requestAnimationFrame(loop)}
-  function start(){if(!running&&visible&&!reduce){running=true;requestAnimationFrame(loop)}}
+  var visible=true,running=false,root=document.documentElement;
+  function paused(){return root.classList.contains('paused')}
+  function loop(t){if(!visible||reduce||paused()){running=false;return}draw(t);requestAnimationFrame(loop)}
+  function start(){if(!running&&visible&&!reduce&&!paused()){running=true;requestAnimationFrame(loop)}}
+  // Pause / play all looping motion: ticker + tide lines (WCAG 2.2.2)
+  var mbtn=document.getElementById('motionToggle'),mlabel=mbtn.querySelector('span');
+  var playIco='<path d="M4 2.5v11l9-5.5z"/>',pauseIco='<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>';
+  mbtn.addEventListener('click',function(){var p=root.classList.toggle('paused');mlabel.textContent=p?'Play motion':'Pause motion';mbtn.querySelector('svg').innerHTML=p?playIco:pauseIco;if(!p)start()});
   size();draw(0);start();
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;start()}).observe(c)}
   document.addEventListener('visibilitychange',function(){visible=!document.hidden;start()});
@@ -551,7 +582,14 @@ function readColors(){sea=col('--sea');acc=col('--accent')}readColors();
   var hasIO='IntersectionObserver' in window;
 
   // reveal on scroll
-  if(hasIO&&!reduce){
+  var nativeSDA=window.CSS&&CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+  var nativeProgress=window.CSS&&CSS.supports('animation-timeline: scroll()');
+  if(nativeSDA&&!reduce){
+    // native scroll-driven reveal: just tag the elements, CSS does the rest
+    root.classList.add('sda');
+    ['.sec-label','.about-text','.about-sub','.thesis','.theme','.role','.photo','.talk','.award','.cred','.step','.contact h2','.mailbox'].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){if(!el.closest('.hero'))el.classList.add('reveal')})});
+  } else if(hasIO&&!reduce){
     root.classList.add('js');
     var groups=['.sec-label','.about-text','.about-sub','.thesis','.theme','.role','.photo','.talk','.award','.cred','.step','.contact h2','.mailbox'];
     var els=[];
@@ -588,7 +626,7 @@ function readColors(){sea=col('--sea');acc=col('--accent')}readColors();
   function update(){
     ticking=false;
     var h=root.scrollHeight-innerHeight,y=scrollY;
-    prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(!nativeProgress)prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
     if(list){
       var r=list.getBoundingClientRect(),mid=innerHeight*0.6;
       var f=Math.max(0,Math.min(1,(mid-r.top)/r.height));
