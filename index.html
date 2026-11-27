@@ -1,0 +1,612 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joshua Camba</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Joshua Camba: licensed fisheries professional, startup founder and youth entrepreneurship advocate from Bataan, Philippines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a tide chart. Hero with live water lines, then sections on a single 1100px column with a left label rail. */
+:root{
+  --bg:#F3F7F6; --surface:#FFFFFF; --ink:#0E2A33; --muted:#4C6770; --line:#D3E0DF;
+  --sea:#0F6E6A; --sea-soft:#E1EFEC; --accent:#D2532A; --accent-soft:#FBE7DF;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A1B21; --surface:#10262E; --ink:#E6F0EE; --muted:#93AEB3; --line:#1F3C45;
+  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0A1B21; --surface:#10262E; --ink:#E6F0EE; --muted:#93AEB3; --line:#1F3C45;
+  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+nav.top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+nav.top ul a{text-decoration:none;font-size:.92rem;color:var(--muted);font-weight:500}
+nav.top ul a:hover{color:var(--ink)}
+@media (max-width:760px){nav.top ul{display:none}}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:.9rem;border:0;cursor:pointer;font-family:var(--body)}
+.pill-btn:hover{background:var(--accent);color:#fff}
+.pill-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.pill-btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sea)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(1.1rem,2vw,1.3rem);max-width:34ch;color:var(--muted)}
+.lede strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tide{position:relative;border-radius:22px;overflow:hidden;background:var(--sea-soft);aspect-ratio:4/5;max-width:100%;border:1px solid var(--line)}
+@media (max-width:860px){.tide{aspect-ratio:auto;height:clamp(240px,62vw,380px)}}
+@media (max-width:480px){.tide .big{font-size:1.25rem}.tide .tag.b{flex-direction:column;align-items:flex-start;gap:4px}.tide .tag.b .mono{align-self:flex-start!important}}
+.tide canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tide .tag{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;color:var(--sea)}
+.tide .tag.t{top:16px}.tide .tag.b{left:0;right:0;bottom:0;padding:48px 18px 16px;color:var(--ink);background:linear-gradient(to bottom,transparent,var(--sea-soft) 55%)}
+.tide .big{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.1;letter-spacing:-.02em;max-width:12ch}
+
+@media (max-width:480px){.who .eyebrow::before{display:none}}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line);background:var(--surface)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:22px 20px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.fact b sup{font-size:.5em;color:var(--accent);margin-left:2px}
+.fact span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.35}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+section.block{padding-block:clamp(56px,8vw,96px)}
+.sec{display:grid;grid-template-columns:220px 1fr;gap:clamp(20px,4vw,56px)}
+@media (max-width:860px){.sec{grid-template-columns:1fr}}
+.sec-label{color:var(--muted)}
+.sec-label .mono{color:var(--sea);display:block;margin-bottom:10px}
+.sec-label h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.025em}
+.sec-body{min-width:0}
+.about-text{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.5;max-width:40ch;font-weight:500}
+.about-text .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.about-sub{margin-top:20px;max-width:60ch;color:var(--muted)}
+
+/* research */
+.thesis{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:24px}
+.thesis h3{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.thesis h3 i{font-style:italic;color:var(--sea)}
+.thesis .badges{display:flex;flex-wrap:wrap;gap:8px}
+.thesis .badges span{padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:600;background:var(--accent-soft);color:var(--ink)}
+.thesis .badges span.alt{background:var(--sea-soft)}
+.thesis-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px dashed var(--line);padding-top:22px}
+@media (max-width:760px){.thesis-cols{grid-template-columns:1fr}}
+.thesis-cols div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.thesis-cols .mono{color:var(--sea)}
+.thesis-cols p{color:var(--muted);font-size:.96rem}
+.thesis-cols i{font-style:italic}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.themes{grid-template-columns:1fr}}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.theme .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--sea-soft);color:var(--sea)}
+.theme h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.theme p{color:var(--muted);font-size:.97rem}
+.theme ul{margin:auto 0 0;padding:12px 0 0;list-style:none;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.theme li::before{content:"→ ";color:var(--accent)}
+
+/* experience */
+.roles{display:flex;flex-direction:column}
+.role{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.role:last-child{border-bottom:1px solid var(--line)}
+.role h3{font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:700;letter-spacing:-.02em}
+.role .where{color:var(--muted)}
+.role .chip{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sea);white-space:nowrap}
+@media (max-width:560px){.role{grid-template-columns:1fr}.role .chip{justify-self:start}}
+
+/* speaking */
+.talks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.talks{grid-template-columns:1fr}}
+.talk{padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.talk q{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;quotes:"“" "”"}
+.talk .host{color:var(--sea)}
+.talk p{color:var(--muted);font-size:.95rem}
+
+/* recognition */
+.awards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.award{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.award:last-child{border-bottom:1px solid var(--line)}
+.award .rank{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.award .rank small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);font-weight:400;margin-top:4px;text-transform:uppercase}
+.award b{font-weight:600;display:block}
+.award span{color:var(--muted);font-size:.94rem}
+.award.feature{background:var(--accent-soft);border-radius:16px;border-top-color:transparent;padding:20px;margin-bottom:8px}
+.award.feature + .award{border-top-color:transparent}
+
+/* avatar */
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
+
+/* photo */
+.photo{margin:0 0 20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:14px 18px;font-size:.94rem;color:var(--muted)}
+.photo figcaption b{color:var(--ink);font-weight:600}
+.photo figcaption .mono{color:var(--sea)}
+
+/* credentials */
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
+@media (max-width:700px){.cred-grid{grid-template-columns:1fr}}
+.cred h3{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea);font-weight:500;margin-bottom:12px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 20px 20px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--sea)}
+.timeline li.now::before{background:var(--accent);border-color:var(--accent)}
+.timeline b{display:block;font-weight:600}
+.timeline span{color:var(--muted);font-size:.94rem}
+.timeline .yr{font-family:var(--mono);font-size:.76rem;color:var(--sea);letter-spacing:.04em}
+.taglist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.taglist span{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.92rem}
+.taglist.lic span{background:var(--sea-soft);border-color:transparent;color:var(--ink)}
+.plain{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px}
+.plain li{display:flex;flex-direction:column}
+.plain li span{color:var(--muted);font-size:.94rem}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);margin-top:24px}
+.contact .wrap{padding-block:clamp(56px,8vw,88px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-.035em}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact p{opacity:.8;margin-top:14px;max-width:44ch}
+.mailbox{display:flex;flex-direction:column;gap:12px}
+.mailbox .addr{font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.1rem);user-select:all;word-break:break-all;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.mailbox .row{display:flex;gap:10px;flex-wrap:wrap}
+.contact .pill-btn{background:var(--accent);color:#fff}
+.contact .pill-btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.contact .pill-btn.ghost:hover{border-color:var(--bg)}
+footer.foot{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
+footer.foot .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;opacity:.65}
+
+/* entrance */
+@media (prefers-reduced-motion: no-preference){
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+  @keyframes rise{from{transform:translateY(14px);opacity:.001}to{transform:none;opacity:1}}
+}
+
+/* ---------- engagement layer ---------- */
+section[id],header[id]{scroll-margin-top:84px}
+@media (max-width:960px){section[id],header[id]{scroll-margin-top:124px}}
+nav.top{position:sticky}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sea),var(--accent));transform-origin:0 50%;transform:scaleX(0)}
+nav.top ul a{position:relative;transition:color .2s}
+nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
+nav.top ul a.active{color:var(--ink)}
+nav.top ul a.active::after{transform:scaleX(1)}
+@media (max-width:960px){nav.top ul{display:none}}
+.chipnav{display:none}
+@media (max-width:960px){
+  .chipnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 var(--gutter-r) 10px var(--gutter-l);-webkit-overflow-scrolling:touch}
+  .chipnav::-webkit-scrollbar{display:none}
+  .chipnav a{flex:none;text-decoration:none;font-size:.85rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface);transition:background .2s,color .2s,border-color .2s}
+  .chipnav a.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+}
+
+/* ticker */
+.ticker{overflow:hidden;background:var(--sea);color:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}
+.ticker-track{display:flex;width:max-content;gap:0;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.4rem);letter-spacing:-.01em;white-space:nowrap;padding-right:28px;display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* journey */
+.journey{list-style:none;margin:0;padding:0;position:relative;--fill:0}
+.journey::before,.journey::after{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px}
+.journey::before{background:var(--line)}
+.journey::after{background:linear-gradient(var(--sea),var(--accent));transform-origin:top;transform:scaleY(var(--fill))}
+.step{position:relative;padding:0 0 34px 48px}
+.step:last-child{padding-bottom:0}
+.step .dot{position:absolute;left:3px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:3px solid var(--line);z-index:1;transition:border-color .4s,background .4s,transform .4s}
+.step.lit .dot{border-color:var(--sea);background:var(--sea-soft);transform:scale(1.1)}
+.step.now .dot{border-color:var(--accent);background:var(--accent)}
+.step .when{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sea)}
+.step h3{font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.step p{color:var(--muted);max-width:58ch}
+.step p i{font-style:italic}
+
+/* hover life */
+.theme,.talk,.thesis{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+@media (hover:hover){
+  .theme:hover,.talk:hover{transform:translateY(-4px);border-color:var(--sea);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--sea) 60%,transparent)}
+  .role{transition:padding-left .3s}
+  .role:hover{padding-left:10px}
+  .role:hover h3{color:var(--accent)}
+  .photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .photo:hover img{transform:scale(1.03)}
+  .award:not(.feature):hover .rank{transform:translateX(4px)}
+}
+.award .rank{transition:transform .3s}
+.photo{position:relative}
+
+/* reveal on scroll (only when JS is running; content is visible without it) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}.ticker-track{animation:none}}
+
+/* back to top */
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+</style>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F7F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1B21" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joshua Camba">
+<meta property="og:description" content="Licensed fisheries professional and founder of FISHAO from Bataan, Philippines.">
+<meta property="og:image" content="startup-day-panel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2A33'/%3E%3Cpath d='M10 38c6-7 12-7 18 0s12 7 18 0 8-6 8-6' stroke='%234FC1B4' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='22' r='6' fill='%23D2532A'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head><body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">JC<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+    </ul>
+    <a class="pill-btn" href="#contact">Get in touch</a>
+  </div>
+  <div class="chipnav" aria-label="Sections">
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#focus">Focus</a><a href="#work">Work</a><a href="#speaking">Speaking</a><a href="#recognition">Recognition</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="who rise"><img src="avatar.jpg" width="220" height="220" alt="Portrait of Joshua Camba"><span class="eyebrow mono">Young leader · Bataan, Philippines</span></div>
+      <h1 class="rise d1">Joshua<br><em>Camba</em></h1>
+      <p class="lede rise d2"><strong>Licensed fisheries professional and founder of FISHAO</strong>, building market-ready aquaculture products and helping young Filipinos turn ideas into businesses.</p>
+      <div class="hero-actions rise d3">
+        <a class="pill-btn" href="#focus">See my work</a>
+        <a class="pill-btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="tide rise d4" aria-hidden="true">
+      <canvas id="tide"></canvas>
+      <div class="tag t mono"><span>14.80° N</span><span>120.53° E</span></div>
+      <div class="tag b"><span class="big">From the coast of Manila Bay</span><span class="mono" style="align-self:flex-end;color:var(--sea)">Orani, Bataan</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b><span data-count="2">2</span><sup>×</sup></b><span>Bataan Pitching Competition champion, 2024 &amp; 2025</span></div>
+    <div class="fact"><b><span data-count="6">6</span></b><span>Talks and panels on startups, pitching and MSME growth</span></div>
+    <div class="fact"><b><span data-count="3">3</span></b><span>Roles across fisheries startups and international research</span></div>
+    <div class="fact"><b>RFP</b><span>Registered Fisheries Professional and licensed fisheries observer</span></div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span><span>Sustainable fisheries</span><span>Aquaculture innovation</span><span>Startup founder</span><span>Youth entrepreneurship</span><span>Blue economy</span><span>Bataan, Philippines</span><span>Research to market</span></div></div>
+
+<main>
+<section class="block" id="about">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">About</span><h2>Science that reaches the market</h2></div>
+    <div class="sec-body">
+      <p class="about-text">I'm a <span class="hl">licensed fisheries professional</span>, startup founder and product developer working at the meeting point of <span class="hl">aquaculture technology and marketing</span>.</p>
+      <p class="about-sub">I grew up and work in Orani, Bataan, a fishing community on Manila Bay. My goal is to give technical support to fisherfolk and small producers, and to advance sustainable fisheries development by turning research into products people can actually buy and use. Alongside building FISHAO, the startup I founded, I serve JCI Bataan as Director for Entrepreneurship and Business Development, and I'm currently completing a Master in Business Administration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="journey" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">My journey</span><h2>From student to founder</h2></div>
+    <div class="sec-body">
+      <ol class="journey" id="journeyList">
+        <li class="step"><span class="dot"></span><span class="when">2017</span><h3>Started in hospitality</h3><p>Earned a Certificate in Hotel and Restaurant Management at Asia Pacific College of Advanced Studies, where I first learned how to serve customers and run a business.</p></li>
+        <li class="step"><span class="dot"></span><span class="when">2023</span><h3>Became a fisheries graduate</h3><p>Finished my BS Fisheries at Bataan Peninsula State University. My thesis on <i>Nannochloropsis oculata</i> against the bacteria behind AHPND in shrimp placed Top 2 for Best Thesis, and I placed Top 3 as Best Presenter.</p></li>
+        <li class="step"><span class="dot"></span><span class="when">Licensed</span><h3>Earned my professional licenses</h3><p>Became a Registered Fisheries Professional and a Licensed Fisheries Observer, and worked as a local researcher for MRAG Ltd, a fisheries consultancy based in London.</p></li>
+        <li class="step"><span class="dot"></span><span class="when">2024</span><h3>Won my first pitching title</h3><p>Became champion of the Bataan Pitching Competition while building my startup.</p></li>
+        <li class="step"><span class="dot"></span><span class="when">2025</span><h3>Won again and took the stage</h3><p>Defended the Bataan Pitching Competition title and joined the founders panel at Bataan Startup Day to share my journey with aspiring entrepreneurs.</p></li>
+        <li class="step now"><span class="dot"></span><span class="when">Today</span><h3>Founder, leader, MBA student</h3><p>Leading FISHAO as founder, serving JCI Bataan as Director for Entrepreneurship and Business Development, and completing my MBA at Bataan Peninsula State University.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Undergraduate thesis</span><h2>Research</h2></div>
+    <div class="sec-body">
+      <article class="thesis">
+        <div class="badges"><span>Top 2 · Best Thesis</span><span>Top 3 · Best Presenter</span><span class="alt">BS Fisheries · BPSU · 2023</span></div>
+        <h3>Inhibitory potential of <i>Nannochloropsis oculata</i> against acute hepatopancreatic necrosis disease-causing <i>Vibrio parahaemolyticus</i></h3>
+        <div class="thesis-cols">
+          <div><span class="mono">The problem</span><p>Acute hepatopancreatic necrosis disease (AHPND), also called early mortality syndrome, is caused by <i>Vibrio parahaemolyticus</i> and can wipe out shrimp ponds within weeks of stocking.</p></div>
+          <div><span class="mono">The candidate</span><p><i>Nannochloropsis oculata</i> is a marine microalga already grown in hatcheries as live feed. My study tested whether it can inhibit the AHPND-causing bacteria.</p></div>
+          <div><span class="mono">Why it matters</span><p>Shrimp farmers often rely on antibiotics to fight disease. This work explores a natural, low-cost alternative that small producers could adopt.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="focus" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Focus areas</span><h2>Leading change in coastal communities</h2></div>
+    <div class="sec-body themes">
+      <article class="theme">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M12 3v5"/></svg></div>
+        <h3>Environment &amp; sustainable fisheries</h3>
+        <p>Fisheries innovation and aquaculture technology that protect coastal livelihoods and resources.</p>
+        <ul><li>Thesis on natural AHPND control in shrimp</li><li>Local researcher, MRAG Ltd (London)</li><li>Licensed fisheries observer</li></ul>
+      </article>
+      <article class="theme">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Economic empowerment</h3>
+        <p>Product development and commercialization for fisheries startups, plus support for local MSMEs.</p>
+        <ul><li>Founder, FISHAO · Marketing Head, Scyllato</li><li>Business development seminar, Mariveles</li><li>Top 10, Sulong Central Luzon</li></ul>
+      </article>
+      <article class="theme">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.7c2 .7 3.2 2.5 3.6 5.3"/></svg></div>
+        <h3>Civic engagement &amp; youth leadership</h3>
+        <p>Mentoring young entrepreneurs and building leadership in my province through community organizations.</p>
+        <ul><li>Director, JCI Bataan</li><li>Former Chancellor, Ichthus Society</li><li>JCI Global Leadership Academy</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Experience</span><h2>Work</h2></div>
+    <div class="sec-body roles">
+      <div class="role"><div><h3>FISHAO</h3><p class="where">Founder &amp; Marketing Head · Fisheries startup</p></div><span class="chip">Founder</span></div>
+      <div class="role"><div><h3>Scyllato</h3><p class="where">Marketing Head · Aquaculture startup</p></div><span class="chip">Marketing</span></div>
+      <div class="role"><div><h3>MRAG Ltd</h3><p class="where">Local Researcher · Fisheries consultancy based in London</p></div><span class="chip">Research</span></div>
+      <div class="role"><div><h3>JCI Bataan</h3><p class="where">Director for Entrepreneurship &amp; Business Development</p></div><span class="chip">Leadership</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="speaking" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Professional engagements</span><h2>Speaking</h2></div>
+    <div class="sec-body talks">
+      <figure class="photo" style="grid-column:1/-1;margin:0">
+        <img src="startup-day-panel.jpg" style="aspect-ratio:15/8" width="1500" height="800" alt="Joshua Camba speaking into a microphone on the founders panel at Bataan Startup Day 2025, with his name shown on the screen behind">
+        <figcaption><span><b>Bataan Startup Day 2025</b> · Founders panel, speaking at right</span><span class="mono">Photo: Olongapo Times</span></figcaption>
+      </figure>
+      <div class="talk"><span class="mono host">Bataan Startup Day 2025</span><q>My Journey as a Startup Founder</q><p>Shared the story of building FISHAO on the founders panel to inspire aspiring entrepreneurs.</p></div>
+      <div class="talk"><span class="mono host">JCI Bataan</span><q>Pitch That Idea</q><p>Idea pitching and entrepreneurship fundamentals for young entrepreneurs.</p></div>
+      <div class="talk"><span class="mono host">Ignite Bulacan</span><q>Build a Start-up</q><p>How to build a startup from scratch.</p></div>
+      <div class="talk"><span class="mono host">Mariveles, Bataan</span><q>Business Development Seminar</q><p>Business development and opportunity identification for MSMEs.</p></div>
+      <div class="talk"><span class="mono host">Financial literacy training</span><q>Insights and Best Practices</q><p>Practical lessons on money management for entrepreneurs.</p></div>
+      <div class="talk"><span class="mono host">Sibol Kickoff · BPSU</span><q>My Start-up Journey</q><p>My path from fisheries student to startup founder, shared with fellow students.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="recognition" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Achievements</span><h2>Recognition</h2></div>
+    <div class="sec-body">
+      <figure class="photo">
+        <img src="bataan-startup-day.jpg" width="1600" height="1066" alt="Founders, organizers and partners on stage at Bataan Startup Day, holding plaques and raising one finger">
+        <figcaption><span><b>Bataan Startup Day 2025</b> · Bataan Pitching Competition</span><span class="mono">Champion</span></figcaption>
+      </figure>
+      <ul class="awards">
+        <li class="award feature"><div class="rank">2×<small>Champion</small></div><div><b>Bataan Pitching Competition</b><span>Won in 2024 and again in 2025</span></div></li>
+        <li class="award"><div class="rank">Top 10<small>Startup</small></div><div><b>Sulong Central Luzon Start-up</b><span>Regional startup competition</span></div></li>
+        <li class="award"><div class="rank">Top 10<small>Startup</small></div><div><b>The Hatch Project</b><span>Start-up Village &amp; Rotary Makati</span></div></li>
+        <li class="award"><div class="rank">Top 20<small>National</small></div><div><b>Agri-Aqua Challenge Philippines</b><span>Agriculture and aquaculture innovation challenge</span></div></li>
+        <li class="award"><div class="rank">Top 2<small>Research</small></div><div><b>Best Thesis Research Paper</b><span>For my thesis on <i>N. oculata</i> against AHPND-causing <i>Vibrio</i></span></div></li>
+        <li class="award"><div class="rank">Top 3<small>Research</small></div><div><b>Best Research Presenter</b><span>Presenting the same thesis research</span></div></li>
+        <li class="award"><div class="rank">Finalist<small>National</small></div><div><b>GSEA Philippines Local Finals</b><span>Global Student Entrepreneur Awards by EO Philippines, representing FISHAO</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="credentials" style="padding-top:0">
+  <div class="wrap sec">
+    <div class="sec-label"><span class="mono">Education &amp; credentials</span><h2>Learning</h2></div>
+    <div class="sec-body cred-grid">
+      <div class="cred">
+        <h3>Education</h3>
+        <ul class="timeline">
+          <li class="now"><span class="yr">Current – 2026</span><b>Master in Business Administration</b><span>Bataan Peninsula State University</span></li>
+          <li><span class="yr">2023</span><b>BS Fisheries</b><span>Bataan Peninsula State University</span></li>
+          <li style="padding-bottom:0"><span class="yr">2017</span><b>Certificate in Hotel and Restaurant Management</b><span>Asia Pacific College of Advanced Studies</span></li>
+        </ul>
+      </div>
+      <div class="cred">
+        <h3>Licenses</h3>
+        <div class="taglist lic"><span>Registered Fisheries Professional</span><span>Licensed Fisheries Observer</span></div>
+        <h3>Affiliations &amp; training</h3>
+        <ul class="plain">
+          <li><b>JCI Bataan</b><span>Director for Entrepreneurship &amp; Business Development</span></li>
+          <li><b>Ichthus Society</b><span>Former Chancellor</span></li>
+          <li><b>JCI Global Leadership Academy</b><span>Training attended</span></li>
+        </ul>
+        <h3>Skills</h3>
+        <div class="taglist" style="margin-bottom:0"><span>Product development</span><span>Innovation &amp; commercialization</span><span>Marketing</span><span>Communication &amp; presentation</span><span>Problem solving</span><span>Tagalog · English</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="mono" style="color:var(--accent)">Let's connect</span>
+      <h2 style="margin-top:12px">Building a stronger <em>blue economy</em> for Southeast Asia.</h2>
+      <p>I'm always glad to talk with fellow young leaders, researchers and founders working on fisheries, food security and entrepreneurship across the region.</p>
+    </div>
+    <div class="mailbox">
+      <span class="addr" id="email">joshuacamba61@gmail.com</span>
+      <div class="row">
+        <button class="pill-btn" id="copy" type="button">Copy email</button>
+        <a class="pill-btn ghost" href="mailto:joshuacamba61@gmail.com">Open mail app</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap mono"><span>© 2026 Joshua Camba</span><span>Orani, Bataan · Philippines</span></div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  // copy email
+  var btn=document.getElementById('copy'), addr=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1800)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(addr);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press Ctrl+C'};
+    try{navigator.clipboard.writeText(addr.textContent.trim()).then(done,fallback)}catch(e){fallback()}
+  });
+
+  // tide lines
+  var c=document.getElementById('tide'), ctx=c.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
+  function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  var sea,acc,boost=0;
+  addEventListener('scroll',function(){boost=Math.min(1.6,boost+0.08)},{passive:true});
+  (function decay(){boost*=0.94;requestAnimationFrame(decay)})();
+function readColors(){sea=col('--sea');acc=col('--accent')}readColors();
+  function draw(t){
+    var w=c.clientWidth,h=c.clientHeight;ctx.clearRect(0,0,w,h);
+    var lines=16;
+    for(var i=0;i<lines;i++){
+      var y0=h*0.22+i*(h*0.62/lines), amp=(4+i*0.9)*(1+boost), k=0.012-i*0.0003, sp=0.0006+i*0.00004;
+      ctx.beginPath();
+      for(var x=0;x<=w;x+=4){
+        var y=y0+Math.sin(x*k+t*sp+i*0.6)*amp+Math.sin(x*k*2.3-t*sp*1.4+i)*amp*0.35;
+        x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle=i===9?acc:sea;ctx.globalAlpha=i===9?0.95:0.18+i*0.035;ctx.lineWidth=i===9?2.2:1.2;ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  var visible=true,running=false;
+  function loop(t){if(!visible||reduce){running=false;return}draw(t);requestAnimationFrame(loop)}
+  function start(){if(!running&&visible&&!reduce){running=true;requestAnimationFrame(loop)}}
+  size();draw(0);start();
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;start()}).observe(c)}
+  document.addEventListener('visibilitychange',function(){visible=!document.hidden;start()});
+  addEventListener('resize',function(){size();draw(performance.now())});
+  var mq=matchMedia('(prefers-color-scheme: dark)');var onTheme=function(){readColors();draw(performance.now())};
+  mq.addEventListener?mq.addEventListener('change',onTheme):mq.addListener(onTheme);
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  var hasIO='IntersectionObserver' in window;
+
+  // reveal on scroll
+  if(hasIO&&!reduce){
+    root.classList.add('js');
+    var groups=['.sec-label','.about-text','.about-sub','.thesis','.theme','.role','.photo','.talk','.award','.cred','.step','.contact h2','.mailbox'];
+    var els=[];
+    groups.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el,i){
+      if(el.closest('.hero'))return;
+      el.classList.add('reveal');
+      var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+      el.style.setProperty('--d',Math.min(sib,5)*0.07+'s');els.push(el)})});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    els.forEach(function(el){io.observe(el)});
+    // safety net: never leave anything hidden
+    setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},1500);
+  }
+
+  // count up the numbers in the facts strip
+  if(hasIO&&!reduce){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;cio.unobserve(e.target);
+      var el=e.target,n=+el.dataset.count,t0=null;
+      function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)}
+      el.textContent='0';requestAnimationFrame(step);
+    })},{threshold:0.6});
+    document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+  }
+
+  // progress bar, journey line, active section, back-to-top
+  var prog=document.getElementById('prog'),list=document.getElementById('journeyList'),steps=list?list.querySelectorAll('.step'):[];
+  var top=document.getElementById('totop');
+  var links=[].slice.call(document.querySelectorAll('nav.top ul a, .chipnav a'));
+  var ids=['about','journey','research','focus','work','speaking','recognition','credentials','contact'];
+  var secs=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var chip=document.querySelector('.chipnav'),lastActive='';
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var h=root.scrollHeight-innerHeight,y=scrollY;
+    prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(list){
+      var r=list.getBoundingClientRect(),mid=innerHeight*0.6;
+      var f=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+      list.style.setProperty('--fill',f);
+      steps.forEach(function(s){s.classList.toggle('lit',s.getBoundingClientRect().top<mid)});
+    }
+    top.classList.toggle('show',y>700);
+    var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*0.35)cur=s.id});
+    if(innerHeight+y>=root.scrollHeight-4)cur='contact';
+    if(cur!==lastActive){
+      lastActive=cur;
+      links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('active',on);
+        if(on&&chip&&chip.contains(a)){chip.scrollTo({left:a.offsetLeft-chip.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})}});
+    }
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update);update();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+})();
+</script>
+</body></html>
