@@ -82,9 +82,10 @@ nav.top ul a:hover{color:var(--ink)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .fact{padding:22px 20px;border-left:1px solid var(--line)}
 .fact:first-child{border-left:0;padding-left:0}
-.fact b{display:block;font-family:var(--display);font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.fact b sup{font-size:.5em;color:var(--accent);margin-left:2px}
-.fact span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.35}
+.fact b{display:flex;align-items:flex-start;font-family:var(--display);font-size:clamp(2.8rem,2rem + 3vw,4.2rem);color:var(--ink);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.fact b sup{font-size:.45em;line-height:1;color:var(--accent);margin-left:3px;margin-top:.12em}
+.fact b span{display:inline;margin:0;font:inherit;color:inherit;line-height:inherit}
+.fact > span{display:block;margin-top:12px;color:var(--muted);font-size:.9rem;line-height:1.35}
 @media (max-width:47.5em){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* sections */
