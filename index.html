@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a tide chart. Hero with live water lines, then sections on a single 1100px column with a left label rail. */
+/* Layout: a coastal chart. Hero with a map of Manila Bay pinned on Orani, then sections on a single 1100px column with a left label rail. */
 :root{
   --bg:#F3F7F6; --surface:#FFFFFF; --ink:#0E2A33; --muted:#4C6770; --line:#D3E0DF;
   --sea:#0F6E6A; --sea-soft:#E1EFEC; --accent:#D2532A; --accent-soft:#FBE7DF; --band:#0E2A33; --band-fg:#F3F7F6; --on-accent:#FFFFFF;
@@ -68,11 +68,24 @@ nav.top ul a:hover{color:var(--ink)}
 .lede strong{color:var(--ink);font-weight:600}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .tide{position:relative;border-radius:22px;overflow:hidden;background:var(--sea-soft);aspect-ratio:4/5;max-width:100%;border:1px solid var(--line)}
-@media (max-width:53.75em){.tide{aspect-ratio:auto;height:clamp(240px,62vw,380px)}}
-@media (max-width:30em){.tide .big{font-size:1.25rem}.tide .tag.b{flex-direction:column;align-items:flex-start;gap:4px}.tide .tag.b .mono{align-self:flex-start!important}}
-.tide canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:53.75em){.tide{aspect-ratio:auto;height:clamp(300px,82vw,440px)}}
+@media (max-width:30em){.tide .big{display:none}.tide .tag.b{padding-top:28px}.tide .tag.b .mono{align-self:flex-start!important}}
+.tide .map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tide:has(.map){background:color-mix(in srgb,var(--sea) 20%,var(--bg))}
+.map .land{fill:color-mix(in srgb,var(--ink) 5%,var(--surface));stroke:var(--sea);stroke-width:2.2;stroke-linejoin:round}
+.map .grid{stroke:var(--sea);stroke-width:1.5;stroke-dasharray:6 8;opacity:.45}
+.map .lbl{font-family:var(--mono);font-size:26px;letter-spacing:.08em;fill:var(--muted)}
+.map .big-l{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:.16em;fill:var(--ink);opacity:.3}
+.map .water{font-style:italic;font-size:28px;letter-spacing:.06em;fill:var(--sea)}
+.map .city{fill:var(--muted)}
+.map .pin{fill:var(--accent);stroke:var(--surface);stroke-width:6}
+.map .pin-l{font-family:var(--display);font-weight:800;font-size:46px;letter-spacing:-.01em;fill:var(--accent);paint-order:stroke;stroke:color-mix(in srgb,var(--ink) 5%,var(--surface));stroke-width:10px;stroke-linejoin:round}
+.map .pulse{fill:var(--accent);transform-box:fill-box;transform-origin:center;animation:pin-pulse 2.4s ease-out infinite}
+@keyframes pin-pulse{from{transform:scale(1);opacity:.55}to{transform:scale(4.2);opacity:0}}
+.paused .map .pulse{animation-play-state:paused;opacity:0}
+@media (prefers-reduced-motion: reduce){.map .pulse{animation:none;opacity:0}}
 .tide .tag{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;color:var(--sea)}
-.tide .tag.t{top:16px}.tide .tag.b{left:0;right:0;bottom:0;padding:48px 18px 16px;color:var(--ink);background:linear-gradient(to bottom,transparent,var(--sea-soft) 55%)}
+.tide .tag.t{top:16px}.tide .tag.b{left:0;right:0;bottom:0;padding:48px 18px 16px;color:var(--ink);background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--sea) 20%,var(--bg)) 55%)}
 .tide .big{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);line-height:1.1;letter-spacing:-.02em;max-width:12ch}
 
 @media (max-width:30em){.who .eyebrow::before{display:none}}
@@ -337,8 +350,19 @@ nav.top ul a.active::after{transform:scaleX(1)}
         <a class="pill-btn ghost" href="#contact">Contact me</a>
       </div>
     </div>
-    <div class="tide rise d4" aria-hidden="true">
-      <canvas id="tide"></canvas>
+    <div class="tide rise d4" role="img" aria-label="Map of Manila Bay with a pin on Orani, Bataan">
+      <svg class="map" viewBox="150 110 710 880" preserveAspectRatio="xMidYMin slice">
+        <path class="land" d="M1066.7 -68.9L1066.7 19.9L1066.7 33.5L1066.7 45.1L1066.7 103.3L1066.7 122.7L1066.7 153.8L1066.7 184.8L1066.7 212.0L1066.7 237.2L1066.7 241.1L1066.7 250.8L1066.7 252.7L1066.7 309.0L1066.7 320.6L1066.7 330.3L1066.7 384.6L1066.7 402.1L1066.7 413.7L1066.7 417.6L1066.7 419.5L1066.7 425.4L1066.7 433.1L1066.7 448.6L1066.7 466.1L1066.7 516.5L1066.7 537.9L1066.7 675.6L1066.7 716.3L1066.7 761.0L1066.7 780.4L1066.7 797.8L1066.7 842.4L1066.7 863.8L1066.7 879.3L1066.7 918.1L1066.7 927.8L1066.7 947.2L1066.7 956.9L1066.7 976.3L1066.7 993.7L1066.7 1007.3L1066.7 1017.0L1066.7 1024.8L1066.7 1036.4L1066.7 1056.9L1066.7 1048.1L1066.7 1055.8L1066.7 1056.9L1066.7 1046.1L1066.7 1028.7L1066.7 1009.3L1066.7 1015.1L1066.7 995.7L1066.7 968.5L1066.7 953.0L1066.7 956.9L1066.7 980.2L1066.7 1007.3L1066.7 1024.8L1066.7 1034.5L1066.7 1048.1L1066.7 1056.9L1066.7 1055.8L1066.7 1032.5L1066.7 1024.8L1066.7 1011.2L1066.7 1001.5L1066.7 1003.4L1066.7 1017.0L1066.7 1005.4L1066.7 997.6L1066.7 989.9L1066.7 986.0L1066.7 978.2L1066.7 964.6L1066.7 949.1L1066.7 939.4L1066.7 904.5L1066.7 890.9L1066.7 906.4L1066.7 900.6L1066.7 885.1L1066.7 867.7L1066.7 875.4L1066.7 867.7L1066.7 854.1L1066.7 842.4L1066.7 848.3L1066.7 867.7L1066.7 861.8L1066.7 842.4L1066.7 840.5L1066.7 861.8L1066.7 867.7L1066.7 883.2L1066.7 894.8L1066.7 896.7L1066.7 883.2L1066.7 900.6L1066.7 912.3L1066.7 914.2L1066.7 898.7L1066.7 902.6L1066.7 906.4L1066.7 877.3L1066.7 850.2L1066.7 838.6L1066.7 852.1L1066.7 842.4L1066.7 861.8L1066.7 877.3L1066.7 881.2L1066.7 859.9L1066.7 865.7L1066.7 871.5L1066.7 875.4L1066.7 877.3L1066.7 879.3L1066.7 885.1L1066.7 890.9L1066.7 910.3L1066.7 914.2L1066.7 920.0L1066.7 935.5L1066.7 978.2L1066.7 984.0L1066.7 991.8L1066.7 997.6L1066.7 1001.5L1066.7 1003.4L1066.7 1009.3L1066.7 1048.1L1066.7 1056.9L1065.6 1056.9L1053.6 1056.9L1041.6 1056.9L1025.6 1056.9L989.6 1056.9L973.6 1056.9L957.6 1056.9L945.6 1056.9L917.6 1056.9L909.6 1056.9L905.6 1056.9L909.6 1056.9L913.6 1056.9L917.6 1056.9L921.6 1056.9L925.6 1056.9L909.6 1056.9L905.6 1056.9L885.6 1056.9L869.6 1056.9L857.6 1056.9L845.6 1056.9L757.6 1056.9L749.6 1056.9L741.6 1056.9L737.6 1056.9L733.6 1056.9L737.6 1056.9L749.6 1056.9L753.6 1056.9L757.6 1056.9L761.6 1056.9L777.6 1056.9L785.6 1056.9L789.6 1056.9L769.6 1056.9L765.6 1056.9L769.6 1056.9L773.6 1056.9L769.6 1056.9L761.6 1056.9L749.6 1056.9L729.6 1056.9L629.6 1056.9L585.6 1056.9L561.6 1056.9L537.6 1056.9L529.6 1056.9L533.6 1056.9L549.6 1056.9L557.6 1056.9L537.6 1056.9L489.6 1056.9L481.6 1056.9L485.6 1056.9L493.6 1056.9L501.6 1056.9L493.6 1056.9L477.6 1056.9L453.6 1056.9L445.6 1056.9L441.6 1056.9L425.6 1056.9L441.6 1056.9L453.6 1056.9L461.6 1056.9L457.6 1056.9L445.6 1056.9L441.6 1056.9L445.6 1056.9L429.6 1056.9L401.6 1056.9L417.6 1056.9L409.6 1050.0L393.6 1040.3L401.6 1040.3L409.6 1038.4L425.6 1032.5L425.6 1024.8L409.6 1011.2L417.6 989.9L437.6 968.5L445.6 949.1L453.6 931.7L469.6 922.0L513.6 914.2L529.6 908.4L549.6 898.7L561.6 885.1L565.6 871.5L573.6 865.7L601.6 854.1L609.6 848.3L633.6 809.5L729.6 714.4L741.6 708.6L753.6 708.6L777.6 710.5L785.6 706.6L805.6 685.3L833.6 664.0L845.6 648.4L849.6 627.1L845.6 599.9L821.6 561.1L809.6 535.9L801.6 489.4L797.6 473.9L761.6 429.2L757.6 415.7L749.6 407.9L697.6 386.6L693.6 380.7L693.6 373.0L689.6 367.2L677.6 363.3L569.6 359.4L501.6 347.8L493.6 345.8L485.6 343.9L469.6 336.1L457.6 326.4L453.6 312.8L453.6 274.0L453.6 254.6L445.6 237.2L445.6 276.0L445.6 285.7L441.6 289.6L429.6 301.2L425.6 293.4L421.6 291.5L413.6 301.2L429.6 223.6L425.6 206.1L405.6 204.2L397.6 225.5L393.6 277.9L369.6 264.3L361.6 279.9L361.6 291.5L361.6 336.1L353.6 409.8L353.6 433.1L397.6 483.5L401.6 495.2L397.6 508.8L393.6 526.2L413.6 607.7L421.6 660.1L409.6 704.7L381.6 733.8L341.6 741.6L329.6 737.7L321.6 733.8L313.6 731.9L301.6 733.8L297.6 737.7L297.6 745.4L289.6 753.2L273.6 757.1L269.6 753.2L265.6 745.4L261.6 735.7L209.6 722.2L201.6 716.3L181.6 689.2L173.6 656.2L177.6 588.3L173.6 549.5L165.6 528.2L117.6 497.1L105.6 504.9L93.6 504.9L85.6 499.1L81.6 489.4L73.6 489.4L37.6 438.9L25.6 402.1L45.6 386.6L57.6 382.7L49.6 373.0L25.6 359.4L29.6 347.8L37.6 336.1L49.6 326.4L57.6 316.7L65.6 318.7L69.6 314.8L77.6 305.1L81.6 291.5L61.6 289.6L53.6 287.6L49.6 281.8L49.6 268.2L45.6 262.4L37.6 260.5L21.6 262.4L9.6 252.7L1.6 237.2L-10.4 229.4L-26.4 244.9L-22.4 272.1L-26.4 312.8L-34.4 349.7L-50.4 371.0L-66.4 371.0L-66.7 367.2L-66.7 359.4L-66.7 351.6L-66.7 338.1L-66.7 328.4L-66.7 316.7L-66.7 312.8L-66.7 309.0L-66.7 301.2L-66.7 291.5L-66.7 295.4L-66.7 301.2L-66.7 213.9L-66.7 171.2L-66.7 66.5L-66.7 19.9L-66.7 -68.9L-38.4 -68.9L-14.4 -68.9L9.6 -68.9L29.6 -68.9L41.6 -68.9L81.6 -68.9L97.6 -68.9L89.6 -68.9L101.6 -68.9L113.6 -68.9L125.6 -68.9L133.6 -68.9L145.6 -68.9L157.6 -68.9L165.6 -68.9L157.6 -68.9L141.6 -68.9L125.6 -68.9L117.6 -68.9L121.6 -68.9L161.6 -68.9L169.6 -68.9L177.6 -68.9L197.6 -68.9L201.6 -68.9L197.6 -68.9L185.6 -68.9L149.6 -68.9L141.6 -68.9L137.6 -68.9L129.6 -68.9L101.6 -68.9L89.6 -68.9L97.6 -68.9L85.6 -68.9L69.6 -68.9L61.6 -68.9L73.6 -68.9L77.6 -68.9L85.6 -68.9L97.6 -68.9L89.6 -68.9L93.6 -68.9L97.6 -68.9L117.6 -68.9L113.6 -68.9L105.6 -68.9L101.6 -68.9L105.6 -68.9L109.6 -68.9L117.6 -68.9L125.6 -68.9L133.6 -68.9L145.6 -68.9L229.6 -68.9L237.6 -68.9L241.6 -68.9L217.6 -68.9L205.6 -68.9L201.6 -68.9L213.6 -68.9L209.6 -68.9L213.6 -68.9L233.6 -68.9L241.6 -68.9L245.6 -68.9L249.6 -68.9L237.6 -68.9L201.6 -68.9L153.6 -68.9L133.6 -68.9L125.6 -68.9L149.6 -68.9L157.6 -68.9L181.6 -68.9L201.6 -68.9L213.6 -68.9L217.6 -68.9L209.6 -68.9L197.6 -68.9L189.6 -68.9L197.6 -68.9L225.6 -68.9L229.6 -68.9L233.6 -68.9L229.6 -68.9L257.6 -68.9L281.6 -68.9L285.6 -68.9L281.6 -68.9L273.6 -68.9L277.6 -68.9L341.6 -68.9L337.6 -68.9L333.6 -68.9L329.6 -68.9L333.6 -68.9L337.6 -68.9L345.6 -68.9L349.6 -68.9L385.6 -68.9L397.6 -68.9L405.6 -68.9L393.6 -68.9L381.6 -68.9L377.6 -68.9L389.6 -68.9L413.6 -68.9L433.6 -68.9L453.6 -68.9L501.6 -68.9L521.6 -68.9L573.6 -68.9L593.6 -68.9L613.6 -68.9L617.6 -68.9L621.6 -68.9L637.6 -68.9L657.6 -68.9L681.6 -68.9L701.6 -68.9L717.6 -68.9L745.6 -68.9L765.6 -68.9L785.6 -68.9L809.6 -68.9L825.6 -68.9L833.6 -68.9L841.6 -68.9L885.6 -68.9L901.6 -68.9L913.6 -68.9L937.6 -68.9L949.6 -68.9L957.6 -68.9L973.6 -68.9L985.6 -68.9L997.6 -68.9L1005.6 -68.9L1017.6 -68.9L1045.6 -68.9L1057.6 -68.9L1065.6 -68.9L1066.7 -68.9Z"/>
+        <line class="grid" x1="0" y1="321.7" x2="1000" y2="321.7"/>
+        <line class="grid" x1="344.4" y1="0" x2="344.4" y2="988"/>
+        <text class="lbl big-l" x="256" y="483" text-anchor="middle">BATAAN</text>
+        <text class="lbl water" x="644" y="437" text-anchor="middle">Manila Bay</text>
+        <circle class="city" cx="848.9" cy="552.6" r="7"/>
+        <text class="lbl" x="831" y="562" text-anchor="end">Manila</text>
+        <circle class="pulse" cx="344.4" cy="321.7" r="10"/>
+        <circle class="pin" cx="344.4" cy="321.7" r="11"/>
+        <text class="lbl pin-l" x="320" y="302" text-anchor="end">Orani</text>
+      </svg>
       <div class="tag t mono"><span>14.80° N</span><span>120.53° E</span></div>
       <div class="tag b"><span class="big">From the coast of Manila Bay</span><span class="mono" style="align-self:flex-end;color:var(--sea)">Orani, Bataan</span></div>
     </div>
@@ -536,44 +560,12 @@ nav.top ul a.active::after{transform:scaleX(1)}
     try{navigator.clipboard.writeText(addr.textContent.trim()).then(done,fallback)}catch(e){fallback()}
   });
 
-  // tide lines
-  var c=document.getElementById('tide'), ctx=c.getContext('2d');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){var r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
-  function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
-  var sea,acc,boost=0;
-  addEventListener('scroll',function(){boost=Math.min(1.6,boost+0.08)},{passive:true});
-  (function decay(){boost*=0.94;requestAnimationFrame(decay)})();
-function readColors(){sea=col('--sea');acc=col('--accent')}readColors();
-  function draw(t){
-    var w=c.clientWidth,h=c.clientHeight;ctx.clearRect(0,0,w,h);
-    var lines=16;
-    for(var i=0;i<lines;i++){
-      var y0=h*0.22+i*(h*0.62/lines), amp=(4+i*0.9)*(1+boost), k=0.012-i*0.0003, sp=0.0006+i*0.00004;
-      ctx.beginPath();
-      for(var x=0;x<=w;x+=4){
-        var y=y0+Math.sin(x*k+t*sp+i*0.6)*amp+Math.sin(x*k*2.3-t*sp*1.4+i)*amp*0.35;
-        x?ctx.lineTo(x,y):ctx.moveTo(x,y);
-      }
-      ctx.strokeStyle=i===9?acc:sea;ctx.globalAlpha=i===9?0.95:0.18+i*0.035;ctx.lineWidth=i===9?2.2:1.2;ctx.stroke();
-    }
-    ctx.globalAlpha=1;
-  }
-  var visible=true,running=false,root=document.documentElement;
-  function paused(){return root.classList.contains('paused')}
-  function loop(t){if(!visible||reduce||paused()){running=false;return}draw(t);requestAnimationFrame(loop)}
-  function start(){if(!running&&visible&&!reduce&&!paused()){running=true;requestAnimationFrame(loop)}}
-  // Pause / play all looping motion: ticker + tide lines (WCAG 2.2.2)
+  var root=document.documentElement;
+  function start(){}
+  // Pause / play all looping motion: ticker + map pin pulse (WCAG 2.2.2)
   var mbtn=document.getElementById('motionToggle'),mlabel=mbtn.querySelector('span');
   var playIco='<path d="M4 2.5v11l9-5.5z"/>',pauseIco='<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>';
   mbtn.addEventListener('click',function(){var p=root.classList.toggle('paused');mlabel.textContent=p?'Play motion':'Pause motion';mbtn.querySelector('svg').innerHTML=p?playIco:pauseIco;if(!p)start()});
-  size();draw(0);start();
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;start()}).observe(c)}
-  document.addEventListener('visibilitychange',function(){visible=!document.hidden;start()});
-  addEventListener('resize',function(){size();draw(performance.now())});
-  var mq=matchMedia('(prefers-color-scheme: dark)');var onTheme=function(){readColors();draw(performance.now())};
-  mq.addEventListener?mq.addEventListener('change',onTheme):mq.addListener(onTheme);
-  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
 
