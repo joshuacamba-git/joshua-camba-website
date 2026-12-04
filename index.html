@@ -10,7 +10,7 @@
 /* Layout: a tide chart. Hero with live water lines, then sections on a single 1100px column with a left label rail. */
 :root{
   --bg:#F3F7F6; --surface:#FFFFFF; --ink:#0E2A33; --muted:#4C6770; --line:#D3E0DF;
-  --sea:#0F6E6A; --sea-soft:#E1EFEC; --accent:#D2532A; --accent-soft:#FBE7DF;
+  --sea:#0F6E6A; --sea-soft:#E1EFEC; --accent:#D2532A; --accent-soft:#FBE7DF; --band:#0E2A33; --band-fg:#F3F7F6; --on-accent:#FFFFFF;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -21,10 +21,10 @@
 :root[data-theme="light"]{color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0A1B21; --surface:#10262E; --ink:#E6F0EE; --muted:#93AEB3; --line:#1F3C45;
-  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; color-scheme:dark }}
+  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; --band:#123540; --band-fg:#E6F0EE; --on-accent:#0A1B21; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0A1B21; --surface:#10262E; --ink:#E6F0EE; --muted:#93AEB3; --line:#1F3C45;
-  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; color-scheme:dark }
+  --sea:#4FC1B4; --sea-soft:#123A3C; --accent:#F07A4A; --accent-soft:#3A2219; --band:#123540; --band-fg:#E6F0EE; --on-accent:#0A1B21; color-scheme:dark }
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -182,19 +182,20 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 .plain li span{color:var(--muted);font-size:.94rem}
 
 /* contact */
-.contact{background:var(--ink);color:var(--bg);margin-top:24px}
+.contact{background:var(--band);color:var(--band-fg);margin-top:24px}
 .contact .wrap{padding-block:clamp(56px,8vw,88px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
 @media (max-width:47.5em){.contact .wrap{grid-template-columns:1fr}}
 .contact h2{font-size:clamp(2.2rem,1.4rem + 3vw,4rem);font-weight:800;letter-spacing:-.035em}
 .contact h2 em{font-style:normal;color:var(--accent)}
 .contact p{opacity:.8;margin-top:14px;max-width:44ch}
 .mailbox{display:flex;flex-direction:column;gap:12px}
-.mailbox .addr{font-family:var(--mono);font-size:clamp(.95rem,.85rem + .4vw,1.1rem);user-select:all;overflow-wrap:anywhere;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.mailbox .addr{font-family:var(--mono);font-size:clamp(.95rem,.85rem + .4vw,1.1rem);user-select:all;overflow-wrap:anywhere;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--band-fg) 25%,transparent)}
 .mailbox .row{display:flex;gap:10px;flex-wrap:wrap}
-.contact .pill-btn{background:var(--accent);color:#fff}
-.contact .pill-btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
-.contact .pill-btn.ghost:hover{border-color:var(--bg)}
-footer.foot{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
+.contact .pill-btn{background:var(--accent);color:var(--on-accent)}
+.contact .pill-btn:hover{background:var(--band-fg);color:var(--band)}
+.contact .pill-btn.ghost{background:transparent;color:var(--band-fg);border-color:color-mix(in srgb,var(--band-fg) 35%,transparent)}
+.contact .pill-btn.ghost:hover{background:transparent;color:var(--band-fg);border-color:var(--band-fg)}
+footer.foot{background:var(--band);color:var(--band-fg);border-top:1px solid color-mix(in srgb,var(--band-fg) 15%,transparent)}
 footer.foot .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;opacity:.65}
 
 /* entrance */
